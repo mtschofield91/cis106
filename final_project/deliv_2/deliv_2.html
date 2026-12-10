@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>deliv_2.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> or <div class="page"></div> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="final-project-deliverable-2">Final Project Deliverable 2</h1>
+<hr>
+<h2 id="1-what-are-the-server-hardware-specifications-vm-machine-settings">1. What are the server hardware specifications (VM machine settings)?</h2>
+<p>As per the instructions I kept setup basic.</p>
+<ul>
+<li>Debian 13 No GUI</li>
+<li>1 CPU Core</li>
+<li>20G Storage</li>
+<li>4G RAM</li>
+<li>Network: Brigded Adapter</li>
+</ul>
+<img src="server-hw-settings-1.png" alt="First HW Setting SS" width="350">
+<img src="server-hw-settings-2.png" alt="Second HW Settings SS" width="350">
+<img src="server-hw-settings-3.png" alt="Third HW Settings SS" width="350">
+<img src="server-hw-settings-4.png" alt="Fourth HW Settings SS" width="350">
+<hr>
+<h2 id="2-what-is-the-debian-login-screen">2. What is the Debian Login Screen?</h2>
+<img src="server-login.png" alt="Log in Screen" width="350">
+<hr>
+<h2 id="3-what-is-the-ip-address-of-your-debian-server-virtual-machine">3. What is the IP Address of your Debian Server Virtual Machine?</h2>
+<p>The command used was <code>hostname -I</code>, which displays a machines IP Address.</p>
+<img src="server-ipaddress.png" alt="IP Address of Server" width="350">
+<hr>
+<p><strong>NOTE: FROM THIS POINT ON I USED SSH TO REMOTELY ACCESS THE SERVER THROUGH A SEPERATE LINUX COMPUTER</strong></p>
+<hr>
+<h2 id="4-how-do-you-work-with-the-firewall-in-debian">4. How do you work with the Firewall in Debian?</h2>
+<p>The firewall utilized here is UFW (Uncomplicated Firewall). It is a simplified program for defining and modifying rulesets to manage the firewall.</p>
+<h3 id="4a-how-do-you-check-if-the-firewall-is-running">4a. How do you check if the Firewall is running?</h3>
+<p>The command used is <code>sudo ufw status</code>. This displays the status of the Firewall, as well as rules set both enabled or disabled.</p>
+<img src="q4-1.png" alt="ufw Status" width="350">
+<h3 id="4b-how-do-you-disable-the-firewall">4b. How do you disable the Firewall?</h3>
+<p>The command used is <code>sudo ufw disable</code>. I did not want to leave it disabled however so I followed it up with <code>sudo ufw enable</code>, which provided a warning that it may interupt my SSH connection.</p>
+<img src="q4-2.png" alt="ufw Disabled" width="350">
+<h3 id="4c-how-do-you-add-apache-to-the-firewall">4c. How do you add Apache to the Firewall?</h3>
+<p>To add Apache to the Firewall as an approved program, the command used is <code>sudo ufw allow Apache</code>. It added the program to the approved list and I used the <code>status</code> command to display the new ruleset.</p>
+<img src="q4-3.png" alt="Add Apache to Firewall" width="350">
+<hr>
+<h2 id="5-what-different-commands-do-we-use-to-work-with-apache">5. What Different commands do we use to work with Apache?</h2>
+<p>Apache has its own set of commands that maintain a similiar logic to Linux commands.</p>
+<h3 id="5a-what-is-the-command-you-use-to-check-if-apache-is-running">5a. What is the command you use to check if Apache is running?</h3>
+<p>The command used to show the Apache server's status is <code>sudo systemctl status apache2</code>.</p>
+<img src="q5-1.png" alt="Apache Status" width="350">
+<h3 id="5b-what-is-the-command-you-use-to-stop-apache">5b. What is the command you use to stop Apache?</h3>
+<p>The command used to stop Apache is <code>sudo systemctl stop apache2</code>. I followed this up with the <code>status</code> command, and as you can see in the image below, it lists its activity as <code>inactive</code>.</p>
+<img src="q5-2.png" alt="Stop Apache" width="350">
+<h3 id="5c-what-is-the-command-you-use-to-restart-apache">5c. What is the command you use to restart Apache?</h3>
+<p>The command used to restart Apache is <code>sudo systemctl restart apache2</code>. I repeated the <code>status</code> command to demonstrate that the activity is once more set to <code>active(running)</code>.</p>
+<img src="q5-3.png" alt="Restart Apache" width="350">
+<h3 id="5d-what-is-the-command-used-to-test-apache-configuration">5d. What is the command used to test Apache configuration?</h3>
+<p>The command used to test Apache config is <code>sudo apache2ctl configtest</code>. It gave me back an warning about my domain name, but the important response is <code>Syntax OK</code>. This means that the program scanned, parsed, and returned no sytax errors within its instruction files.</p>
+<img src="q5-4.png" alt="Apache Config Test" width="350">
+<h3 id="5e-what-is-the-command-used-to-check-the-installed-version-of-apache">5e. What is the command used to check the installed version of Apache?</h3>
+<p>So this one gave me a bit of trouble. There is a few commands I found, <code>apache2 -v</code>, <code>apache2ctl -v</code>, and utilizing its full path <code>/usr/sbin/apache2 -v</code>. The first two returned an error to me, displaying the command was not found. After looking around I learned that,for whatever reason, my shell environment did not automatically store the <code>/usr/sbin/</code> as a default location to check within its <code>PATH</code> variable and therefore needs to be manually pointed at it, hence the full path option.</p>
+<img src="q5-5.png" alt="Apache Version" width="350">
+<h3 id="5f-what-are-some-common-configuration-files-for-apache">5f. What are some common configuration files for Apache?</h3>
+<p>The config files for Apache can be found in <code>/etc/apache2/</code>.</p>
+<img src="q5-6.png" alt="Apache Config Files" width="350">
+<h3 id="5g-where-does-apache-store-logs">5g. Where does Apache store logs?</h3>
+<p>Apache stores its log files in <code>/var/log/apache2/</code>. Both <code>access.log</code> and <code>error.log</code> are relatively common, but the third was a bit of a mystery to me. Upon further investigation I found it is where Virtual Host logs are stored. At first I hypothisised that it was where users remoteing in or &quot;virtual access&quot; stored their logs and actions. Upon further investigation, from what I can gather, Virtual Hosts are a method of hosting multiple websites on one server with its own configurations.</p>
+<img src="q5-7.png" alt="Apache Logs" width="350">
+<h3 id="5h-what-are-some-basic-commands-we-can-use-to-review-logs">5h. What are some basic commands we can use to review logs?</h3>
+<p>The commands that can be used are the same ones you might use to display, search, and organize files in the Linux command-line. Commands such as <code>cat</code>, <code>tail</code>, <code>grep</code>, and <code>sort</code>, to name a few.</p>
+<img src="q5-8.png" alt="Log Commands" width="350">
+<hr>
+
+</body>
+</html>
